@@ -5,6 +5,13 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>千阳县苹果文化展示互动平台</title>
+    <meta name="description" content="千阳县苹果文化展示互动平台，展示千阳苹果的产业数据、历史文脉、品种特色、生长过程与互动体验。">
+    <meta name="keywords" content="千阳苹果,苹果文化,产业数据,航天育种,互动展示">
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="千阳县苹果文化展示互动平台">
+    <meta property="og:description" content="产业数据、历史文脉、品种荟萃、互动体验与选购溯源，一起了解千阳苹果。">
+    <meta property="og:url" content="https://qypg-apple.github.io/qianyang-apple/">
+    <meta property="og:image" content="https://qypg-apple.github.io/qianyang-apple/orchard-panorama.jpg">
     <link rel="stylesheet" href="style.css">
 </head>
 <body>
@@ -27,7 +34,7 @@
                 <li><a href="#stories" class="nav-link">故事生活</a></li>
                 <li><a href="#message" class="nav-link">留言互动</a></li>
             </ul>
-            <div class="menu-toggle" id="menuToggle">
+            <div class="menu-toggle" id="menuToggle" role="button" tabindex="0" aria-label="打开导航菜单" aria-expanded="false">
                 <span></span><span></span><span></span>
             </div>
         </div>
@@ -54,7 +61,7 @@
         </div>
         <div class="hero-content">
             <p class="hero-subtitle">陕西宝鸡 · 千阳</p>
-            <h1 class="hero-title">中国苹果之乡</h1>
+            <h1 class="hero-title">中国矮砧苹果之乡</h1>
             <p class="hero-badge">🚀 主推热点 · 太空苹果「富金」六次飞天</p>
             <p class="hero-desc">黄土高原的馈赠，丝路古道的果香。<br>在这里，每一颗苹果都讲述着千阳的故事。</p>
             <div class="hero-actions">
@@ -164,9 +171,10 @@
                 <p class="section-tag">LATEST NEWS</p>
                 <h2 class="section-title">最新动态</h2>
                 <div class="section-line"></div>
+                <p class="section-subtitle">三条动态均可点开查看完整内容</p>
             </div>
             <div class="news-list">
-                <a href="#history" class="news-item">
+                <article class="news-item">
                     <div class="news-date">
                         <span class="news-day">15</span>
                         <span class="news-month">10月</span>
@@ -175,8 +183,8 @@
                         <h3>千阳苹果喜获丰收，万亩果园红遍山野</h3>
                         <p>金秋十月，千阳县13万亩苹果进入集中采收期，红彤彤的果实挂满枝头，果农们迎来丰收的喜悦...</p>
                     </div>
-                </a>
-                <a href="#varieties" class="news-item">
+                </article>
+                <article class="news-item">
                     <div class="news-date">
                         <span class="news-day">08</span>
                         <span class="news-month">10月</span>
@@ -185,8 +193,8 @@
                         <h3>航天育种结硕果，千阳苹果再添新成员</h3>
                         <p>经过6次航天搭载实验培育的新品种在千阳试种成功，果实品质和抗病性均有显著提升...</p>
                     </div>
-                </a>
-                <a href="#history" class="news-item">
+                </article>
+                <article class="news-item">
                     <div class="news-date">
                         <span class="news-day">20</span>
                         <span class="news-month">09月</span>
@@ -195,7 +203,7 @@
                         <h3>"千阳苹果"品牌价值突破百亿，迈向国际市场</h3>
                         <p>千阳苹果区域公用品牌价值持续攀升，产品远销东南亚、欧洲等地，国际影响力不断扩大...</p>
                     </div>
-                </a>
+                </article>
             </div>
         </div>
     </section>
@@ -222,12 +230,12 @@
                 </div>
                 <div class="overview-stats">
                     <div class="stat-card">
-                        <div class="stat-num" data-target="12">0</div>
+                        <div class="stat-num" data-target="13">0</div>
                         <div class="stat-unit">万亩</div>
                         <div class="stat-label">种植面积</div>
                     </div>
                     <div class="stat-card">
-                        <div class="stat-num" data-target="30">0</div>
+                        <div class="stat-num" data-target="21">0</div>
                         <div class="stat-unit">万吨</div>
                         <div class="stat-label">年产量</div>
                     </div>
@@ -658,7 +666,7 @@
                     <div class="trace-result" id="traceResult"></div>
                 </div>
                 <div class="channel-card">
-                    <h3>官方购买渠道</h3>
+                    <h3>官方购买渠道（规划）</h3>
                     <p class="channel-note">本平台以展示与引导为主，不直接收款；以下入口可替换为官方商城、小程序、授权店铺或合作社联系方式。</p>
                     <div class="channel-list">
                         <div class="channel-item">
@@ -782,7 +790,7 @@
                 <p class="section-tag">MESSAGE BOARD</p>
                 <h2 class="section-title">留言互动</h2>
                 <div class="section-line"></div>
-                <p class="section-subtitle">分享你与千阳苹果的故事</p>
+                <p class="section-subtitle">分享你与千阳苹果的故事（演示留言仅保存在本机浏览器）</p>
             </div>
             <div class="message-container">
                 <form class="message-form" id="messageForm">
@@ -831,6 +839,7 @@
             <button class="booking-close" type="button" data-close-booking aria-label="关闭">×</button>
             <h3 id="bookingTitle">预约采摘</h3>
             <p class="booking-subtitle">请填写到访信息，提交后自动生成预约编号。</p>
+            <p class="booking-privacy">演示用途：姓名与手机号仅保存在本机浏览器，不会上传服务器。</p>
             <form id="bookingForm">
                 <div class="booking-grid">
                     <label>

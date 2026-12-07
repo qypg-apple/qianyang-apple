@@ -38,11 +38,24 @@ window.addEventListener('scroll', () => {
 // ===== 移动端菜单 =====
 const menuToggle = document.getElementById('menuToggle');
 const navMenu = document.querySelector('.nav-menu');
-menuToggle.addEventListener('click', () => {
-    navMenu.classList.toggle('show');
+function toggleMenu() {
+    const opened = navMenu.classList.toggle('show');
+    menuToggle.setAttribute('aria-expanded', opened ? 'true' : 'false');
+    menuToggle.setAttribute('aria-label', opened ? '关闭导航菜单' : '打开导航菜单');
+}
+menuToggle.addEventListener('click', toggleMenu);
+menuToggle.addEventListener('keydown', (e) => {
+    if (e.key === 'Enter' || e.key === ' ') {
+        e.preventDefault();
+        toggleMenu();
+    }
 });
 navLinks.forEach(link => {
-    link.addEventListener('click', () => navMenu.classList.remove('show'));
+    link.addEventListener('click', () => {
+        navMenu.classList.remove('show');
+        menuToggle.setAttribute('aria-expanded', 'false');
+        menuToggle.setAttribute('aria-label', '打开导航菜单');
+    });
 });
 
 // ===== 返回顶部 =====
@@ -178,10 +191,10 @@ const questions = [
         explain: '千阳县隶属于陕西省宝鸡市，地处渭北旱塬丘陵沟壑区。'
     },
     {
-        q: '千阳苹果的主栽晚熟品种是？',
-        options: ['嘎啦', '红富士', '澳洲青苹', '黄元帅'],
-        answer: 1,
-        explain: '红富士是千阳县的主栽品种，10月中下旬成熟。'
+        q: '千阳六大主推品种中，10月下旬成熟的晚熟黄色品种是？',
+        options: ['鲁脆', '蜜翠', '秦脆', '瑞雪'],
+        answer: 3,
+        explain: '瑞雪是晚熟黄色品种，10月下旬成熟，果面黄绿洁净、脆甜多汁。'
     },
     {
         q: '千阳苹果进行了几次航天搭载育种实验？',
@@ -266,8 +279,17 @@ msgContent.addEventListener('input', () => {
     charCount.textContent = msgContent.value.length;
 });
 
+function getMessages() {
+    try {
+        const list = JSON.parse(localStorage.getItem('qianyang_messages') || '[]');
+        return Array.isArray(list) ? list : [];
+    } catch (e) {
+        return [];
+    }
+}
+
 function renderMessages() {
-    const messages = JSON.parse(localStorage.getItem('qianyang_messages') || '[]');
+    const messages = getMessages();
     if (messages.length === 0) {
         messageList.innerHTML = '<p class="no-message">还没有留言，快来抢沙发吧~</p>';
         return;
@@ -294,13 +316,18 @@ messageForm.addEventListener('submit', (e) => {
     const name = msgName.value.trim();
     const content = msgContent.value.trim();
     if (!name || !content) return;
-    const messages = JSON.parse(localStorage.getItem('qianyang_messages') || '[]');
+    const messages = getMessages();
     messages.unshift({
         name,
         content,
         time: new Date().toLocaleString('zh-CN', { hour12: false })
     });
-    localStorage.setItem('qianyang_messages', JSON.stringify(messages.slice(0, 30)));
+    try {
+        localStorage.setItem('qianyang_messages', JSON.stringify(messages.slice(0, 30)));
+    } catch (e) {
+        alert('留言保存失败：浏览器本地存储空间不足，请清理后重试。');
+        return;
+    }
     msgName.value = '';
     msgContent.value = '';
     charCount.textContent = '0';
@@ -354,15 +381,13 @@ function initTraceQuery() {
             return;
         }
 
-        const batch = traceDB[code] || {
-            status: '格式有效 · 演示系统未收录该批次',
-            origin: '陕西省宝鸡市千阳县（待接入真实基地数据）',
-            variety: '待同步',
-            pick: '待同步',
-            test: '待接入真实检测数据',
-            flow: ['溯源码格式校验通过', '当前页面仍为本地演示数据', '接入真实溯源系统后可返回完整流通节点']
-        };
+        if (!traceDB[code]) {
+            traceResult.classList.add('error');
+            traceResult.textContent = '该溯源码不在演示数据中，请使用页面下方的 3 个演示批次。';
+            return;
+        }
 
+        const batch = traceDB[code];
         traceResult.classList.remove('error');
         traceResult.innerHTML = `
             <span class="trace-badge">✓ ${batch.status}</span>
@@ -549,3 +574,62 @@ function initBooking() {
 }
 
 initBooking();
+
+/* ===== 详情页入口 ===== */
+function initDetailNavigation() {
+    const moreLinks = [
+        ['#overview', 'overview', '查看千阳印象'],
+        ['#data-screen', 'data', '查看数据说明'],
+        ['#news', 'news', '查看全部动态'],
+        ['#history', 'history', '查看完整时间轴'],
+        ['#varieties', 'variety', '查看品种详情'],
+        ['#growth', 'growth', '查看四季农事'],
+        ['#nutrition', 'nutrition', '查看营养百科'],
+        ['#trace', 'trace', '查看溯源说明'],
+        ['#stories', 'story', '查看更多故事']
+    ];
+
+    moreLinks.forEach(([sectionSelector, type, label]) => {
+        const header = document.querySelector(sectionSelector + ' .section-header');
+        if (!header || header.querySelector('.section-more')) return;
+        const link = document.createElement('a');
+        link.className = 'section-more';
+        link.href = 'detail.html?type=' + encodeURIComponent(type);
+        link.textContent = label + ' →';
+        header.appendChild(link);
+    });
+
+    const groups = [
+        { selector: '.news-item', type: 'news', ids: ['1', '2', '3'] },
+        { selector: '.variety-card', type: 'variety', ids: ['lucui', 'micui', 'ruixianghong', 'qincui', 'fujin', 'ruixue'] },
+        { selector: '.timeline-item', type: 'history', ids: ['han', '1980s', '2000s', '2010s', 'today'] },
+        { selector: '.nutrition-card', type: 'nutrition', ids: ['energy', 'carbs', 'sugar', 'fiber', 'vitc', 'potassium'] },
+        { selector: '.story-card', type: 'story', ids: ['laozhang', 'coop', 'seed'] },
+        { selector: '.data-card', type: 'data', ids: [] }
+    ];
+
+    groups.forEach(group => {
+        document.querySelectorAll(group.selector).forEach((node, index) => {
+            const itemId = group.ids[index];
+            const url = 'detail.html?type=' + encodeURIComponent(group.type) + (itemId ? '&id=' + encodeURIComponent(itemId) : '');
+            const titleNode = node.querySelector('h3') || node.querySelector('.data-label');
+            const title = titleNode ? titleNode.textContent.trim() : '详情';
+            node.dataset.detailUrl = url;
+            node.classList.add('clickable-card');
+            node.setAttribute('role', 'link');
+            node.setAttribute('tabindex', '0');
+            node.setAttribute('aria-label', '查看' + title + '详情');
+            node.addEventListener('click', () => {
+                window.location.href = url;
+            });
+            node.addEventListener('keydown', event => {
+                if (event.key === 'Enter' || event.key === ' ') {
+                    event.preventDefault();
+                    window.location.href = url;
+                }
+            });
+        });
+    });
+}
+
+initDetailNavigation();
